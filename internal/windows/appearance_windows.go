@@ -140,7 +140,7 @@ func (a *App) applyTheme(mode string) {
 	if dark {
 		theme = "DarkMode_Explorer"
 	}
-	for _, h := range []uintptr{a.list, a.fieldDomain, a.fieldMinutes, a.fieldFrom, a.fieldTo, a.fieldSession, a.fieldBreak, a.fieldMonths, a.comboPeriod, a.comboDays, a.comboUnit, a.chkSafe, a.chkAuto, a.chkStop} {
+	for _, h := range []uintptr{a.list, a.fieldDomain, a.fieldMinutes, a.fieldFrom, a.fieldTo, a.fieldSession, a.fieldBreak, a.fieldMonths, a.comboPeriod, a.comboDays, a.comboUnit, a.chkSafe, a.chkAuto, a.chkDiscreet, a.chkStop} {
 		if h != 0 {
 			call(pSetWindowTheme, h, su(theme), 0)
 			call(pInvalidateRect, h, 0, 1)

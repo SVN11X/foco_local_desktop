@@ -13,7 +13,7 @@ El hub de FocoLocal estaba visible encima de YouTube. En v0.2.0 solo se cobraba 
 5. Abre Edge o Chrome y asegúrate de que **YouTube sea la ventana activa**. Mantén el navegador visible, sin clicar en el monitor.
 6. El monitor debe indicar `msedge.exe | youtube.com` (o `www.youtube.com`) y el valor `Usados` debe avanzar: `00:05`, `00:10`, etc. Si pone `No se reconoce la barra de direcciones (UIA)`, el navegador está identificado pero aún no se puede leer la URL.
 7. Cuando se cumplan dos minutos acumulados, debe aparecer la cubierta de límite. La ventana del navegador conserva sus procesos y tráfico: no se cortan redes ni se cierran sesiones de automatización deliberadamente.
-8. Abre el hub desde el icono de FocoLocal en la bandeja y consulta el registro acumulado. El contador se guarda en `%APPDATA%\FocoLocalDesktop\config.json`.
+8. Abre el hub desde el icono de FocoLocal en la bandeja (en modo discreto no hay icono: abre `FocoLocal.exe` otra vez) y consulta el registro acumulado. El contador se guarda en `%APPDATA%\FocoLocalDesktop\config.json`.
 
 ## Cómo interpretar los estados
 

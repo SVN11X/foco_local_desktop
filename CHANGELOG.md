@@ -1,5 +1,6 @@
 ## [Sin publicar]
 
+- Modo discreto opcional en Preferencias: FocoLocal trabaja sin icono junto al reloj. Para ver la ventana se abre la aplicación otra vez. La pantalla de descanso sigue apareciendo al agotar un límite.
 - Motor de leases en `internal/limit`: bloqueos temporales que un propietario local de confianza (por ejemplo Guardian) puede pedir. Solo viven en memoria, nunca se guardan en `config.json` y no sobreviven a un reinicio.
 - Un lease solo puede cubrir un sitio que el usuario ya tiene como regla activa, no puede ser más amplio que esa regla y se detiene al instante si el usuario la desactiva. Pausar FocoLocal también pausa los leases.
 - Cada lease tiene propietario, motivo y expiración de máximo 60 minutos. Es idempotente, admite hasta 20 por propietario y el propietario puede liberarlos todos (liberación de emergencia).

@@ -29,6 +29,7 @@ type App struct {
 	store                                                                                                                                                                                                                    *limit.Store
 	main, overlay, monitor                                                                                                                                                                                                   uintptr
 	fieldDomain, fieldMinutes, fieldFrom, fieldTo, fieldSession, fieldBreak, fieldMonths, comboPeriod, comboUnit, comboDays, list, info, active, btnPause, chkAuto, chkSafe, chkStop, overlayTitle, overlayNote, monitorText uintptr
+	chkDiscreet                                                                                                                                                                                                              uintptr
 	ruleRows                                                                                                                                                                                                                 []ruleRow
 	statRules, statUsed, statMode, statUsedExplain                                                                                                                                                                           uintptr
 	themeButtons                                                                                                                                                                                                             [3]uintptr
@@ -78,6 +79,7 @@ const (
 	idMonitor       = 1009
 	idStop          = 1010
 	idGitHub        = 1011
+	idDiscreet      = 1012
 	idPresetStart   = 1200
 	idPageStart     = 1100
 	idCategoryStart = 1500
@@ -152,7 +154,7 @@ func mainWnd(hwnd uintptr, msg uint32, w, l uintptr) uintptr {
 		}
 		return a.paintButton(l)
 	case wmClose:
-		if a.trayReady {
+		if a.canHide() {
 			show(hwnd, swHide)
 		} else {
 			a.shutdown()
@@ -191,6 +193,8 @@ func mainWnd(hwnd uintptr, msg uint32, w, l uintptr) uintptr {
 			a.togglePause()
 		case idAuto:
 			a.toggleAuto()
+		case idDiscreet:
+			a.toggleDiscreet()
 		case idSafe:
 			a.toggleSafe()
 		case idStop:
@@ -317,7 +321,7 @@ func Run() error {
 	call(pSetTimer, a.main, 1, 1000, 0)
 	a.refreshRules()
 	a.updateActive()
-	if len(os.Args) > 1 && os.Args[1] == "--minimized" && a.trayReady {
+	if len(os.Args) > 1 && os.Args[1] == "--minimized" && a.canHide() {
 		show(a.main, swHide)
 	} else {
 		show(a.main, swShow)
@@ -504,9 +508,12 @@ func (a *App) initUI() {
 	a.chkStop = a.control("BUTTON", "Detener vídeo y audio al agotar el tiempo", bsAutoCheck|wsTabstop, 296, 365, 794, 31, idStop)
 	a.labelColors(a.chkStop, colorText, colorWhite)
 	a.styledLabel("Sustituye la pestaña activa por una página local amable.", 323, 400, 755, 25, a.smallFont, colorMuted, colorWhite)
-	a.chkAuto = a.control("BUTTON", "Abrir automáticamente con Windows", bsAutoCheck|wsTabstop, 296, 454, 794, 31, idAuto)
+	a.chkAuto = a.control("BUTTON", "Abrir automáticamente con Windows", bsAutoCheck|wsTabstop, 296, 454, 410, 31, idAuto)
 	a.labelColors(a.chkAuto, colorText, colorWhite)
-	a.styledLabel("Puedes salir completamente desde la barra lateral.", 323, 491, 755, 23, a.smallFont, colorMuted, colorWhite)
+	a.styledLabel("Puedes salir completamente desde la barra lateral.", 323, 491, 390, 23, a.smallFont, colorMuted, colorWhite)
+	a.chkDiscreet = a.control("BUTTON", "Modo discreto: sin icono junto al reloj", bsAutoCheck|wsTabstop, 730, 454, 380, 31, idDiscreet)
+	a.labelColors(a.chkDiscreet, colorText, colorWhite)
+	a.styledLabel("Para volver aquí, abre FocoLocal otra vez.", 757, 491, 353, 23, a.smallFont, colorMuted, colorWhite)
 	a.styledLabel("DOS MONITORES", 295, 546, 445, 21, a.smallFont, colorMuted, colorWhite)
 	a.styledButton("⊞  Seguir / dejar de seguir ventana", 295, 580, 380, 48, idPin, colorPaleBlue, colorBorder, colorBlue, colorPaleBlue)
 	a.styledLabel("Cuenta una ventana elegida aunque otra esté en primer plano,", 296, 643, 803, 23, a.font, colorText, colorWhite)
@@ -537,7 +544,9 @@ func (a *App) initUI() {
 	a.showPage(0)
 	a.updateModeInfo()
 	a.applyTheme(a.themeMode)
-	a.tray(0)
+	if cfg, _ := a.store.Snapshot(time.Now()); !cfg.Discreet {
+		a.tray(0)
+	}
 }
 
 func (a *App) control(class, text string, style uint32, x, y, w, h int32, id int) uintptr {
@@ -673,6 +682,24 @@ func (a *App) toggleAuto() {
 	a.store.SetAutoStart(checked)
 	a.save()
 }
+
+// canHide reports whether the hub can be hidden and still be reached: from the
+// tray icon, or in discreet mode by launching the executable again.
+func (a *App) canHide() bool {
+	cfg, _ := a.store.Snapshot(time.Now())
+	return a.trayReady || cfg.Discreet
+}
+func (a *App) toggleDiscreet() {
+	on := send(a.chkDiscreet, bmGetCheck, 0, 0) != 0
+	a.store.SetDiscreet(on)
+	if on {
+		a.tray(2)
+		a.trayReady = false
+	} else {
+		a.tray(0)
+	}
+	a.save()
+}
 func (a *App) toggleSafe() {
 	a.store.SetSafeAutomation(send(a.chkSafe, bmGetCheck, 0, 0) != 0)
 	a.save()
@@ -773,6 +800,11 @@ func (a *App) refreshRules() {
 	} else {
 		send(a.chkAuto, bmSetCheck, 0, 0)
 	}
+	if cfg.Discreet {
+		send(a.chkDiscreet, bmSetCheck, 1, 0)
+	} else {
+		send(a.chkDiscreet, bmSetCheck, 0, 0)
+	}
 	if cfg.SafeAutomation {
 		send(a.chkSafe, bmSetCheck, 1, 0)
 	} else {
@@ -820,7 +852,7 @@ func (a *App) startMonitor() {
 	a.monitorEnabled = true
 	a.updateMonitor()
 	show(a.monitor, swShowNA)
-	if a.trayReady {
+	if a.canHide() {
 		show(a.main, swHide)
 	} else {
 		show(a.main, swMinimized)

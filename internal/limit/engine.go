@@ -44,6 +44,7 @@ type Config struct {
 	DailyTrackingSince string                              `json:"daily_tracking_since,omitempty"`
 	Intervals          map[string]map[string]IntervalState `json:"intervals,omitempty"` // YYYY-MM-DD -> domain -> spent milliseconds
 	AutoStart          bool                                `json:"auto_start"`
+	Discreet           bool                                `json:"discreet,omitempty"` // no tray icon
 	SafeAutomation     bool                                `json:"safe_automation"`
 	Paused             bool                                `json:"paused"`
 	BlockMode          string                              `json:"block_mode,omitempty"`    // navigate (stop playback) or overlay (visual only)
@@ -390,6 +391,12 @@ func (s *Store) SetSafeAutomation(safe bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.Data.SafeAutomation = safe
+	s.dirty = true
+}
+func (s *Store) SetDiscreet(on bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.Data.Discreet = on
 	s.dirty = true
 }
 func (s *Store) SetTheme(mode string) error {

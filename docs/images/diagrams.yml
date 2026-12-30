@@ -1,0 +1,25 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../foco_local_desktop/docs/images
+
+diagrams:
+  time-limit:
+    format: steps
+    title: {es: "¿Cómo se pone un límite?", en: "How do you set a limit?"}
+    alt:
+      es: "Eliges una página web, le pones un límite de tiempo y, cuando se acaba, aparece la pantalla de tiempo agotado."
+      en: "You choose a web page, you set a time limit for it and, when the time runs out, a time is up screen appears."
+    cards:
+      - {role: person, icon: web, es: ["Eliges", "una página web"], en: ["You choose", "a web page"]}
+      - {role: rule, icon: rules, es: ["Límite", "30 minutos al día"], en: ["Limit", "30 minutes a day"]}
+      - {role: problem, icon: notice, es: ["Se acabó", "pantalla de aviso"], en: ["Time is up", "a notice screen"]}
+
+  how-it-works:
+    format: steps
+    title: {es: "¿Cómo cuenta el tiempo?", en: "How is the time counted?"}
+    alt:
+      es: "FocoLocal lee la barra de direcciones del navegador que estás usando, busca tu regla para ese sitio y suma el tiempo."
+      en: "FocoLocal reads the address bar of the browser you are using, looks for your rule for that site and adds up the time."
+    cards:
+      - {role: neutral, icon: web, es: ["Navegador", "lee la dirección"], en: ["Browser", "reads the address"]}
+      - {role: check, icon: search, es: ["Tu regla", "busca ese sitio"], en: ["Your rule", "looks for the site"]}
+      - {role: work, icon: calendar, es: ["Contador", "suma el tiempo"], en: ["Counter", "adds up time"]}

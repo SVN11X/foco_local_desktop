@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" role="img" aria-labelledby="t">
+<title id="t">Eliges una página web, le pones un límite de tiempo y, cuando se acaba, aparece la pantalla de tiempo agotado.</title>
+<rect width="840" height="310" rx="14" fill="#f8fafc"/>
+<text x="420" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">¿Cómo se pone un límite?</text>
+<rect x="20" y="84" width="240" height="206" rx="14" fill="#ccfbf1"/>
+<g transform="translate(140 154)" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-46 -36 H46 V36 H-46 Z M-46 -14 H46 M-34 -25 H-33 M-20 -25 H-19 M-28 4 H4 M-28 20 H-8 M18 4 H30 V20 H18 Z"/></g>
+<text x="140" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Eliges</text>
+<text x="140" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">una página web</text>
+<circle cx="50" cy="116" r="18" fill="#0f766e"/>
+<text x="50" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="300" y="84" width="240" height="206" rx="14" fill="#dbeafe"/>
+<g transform="translate(420 154)" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-46 -34 Q-22 -46 0 -32 Q22 -46 46 -34 V32 Q22 20 0 34 Q-22 20 -46 32 Z"/><path d="M0 -32 V34 M-32 -16 L-14 -18 M-32 0 L-14 -2 M14 -18 L32 -16 M14 -2 L32 0"/></g>
+<text x="420" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Límite</text>
+<text x="420" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">30 minutos al día</text>
+<circle cx="330" cy="116" r="18" fill="#1d4ed8"/>
+<text x="330" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<g fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M267 187 L293 187 M283 177 L293 187 L283 197"/></g>
+<rect x="580" y="84" width="240" height="206" rx="14" fill="#ffe4e6"/>
+<g transform="translate(700 154)" fill="none" stroke="#9f1239" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 24 Q-24 14 -24 -8 Q-22 -36 0 -36 Q22 -36 24 -8 Q24 14 34 24 Z M-9 34 Q0 44 9 34 M0 -36 V-43"/></g>
+<text x="700" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Se acabó</text>
+<text x="700" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">pantalla de aviso</text>
+<circle cx="610" cy="116" r="18" fill="#9f1239"/>
+<text x="610" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<g fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M547 187 L573 187 M563 177 L573 187 L563 197"/></g>
+</svg>

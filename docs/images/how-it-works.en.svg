@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" role="img" aria-labelledby="t">
+<title id="t">FocoLocal reads the address bar of the browser you are using, looks for your rule for that site and adds up the time.</title>
+<rect width="840" height="310" rx="14" fill="#f8fafc"/>
+<text x="420" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">How is the time counted?</text>
+<rect x="20" y="84" width="240" height="206" rx="14" fill="#e2e8f0"/>
+<g transform="translate(140 154)" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-46 -36 H46 V36 H-46 Z M-46 -14 H46 M-34 -25 H-33 M-20 -25 H-19 M-28 4 H4 M-28 20 H-8 M18 4 H30 V20 H18 Z"/></g>
+<text x="140" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Browser</text>
+<text x="140" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">reads the address</text>
+<circle cx="50" cy="116" r="18" fill="#475569"/>
+<text x="50" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="300" y="84" width="240" height="206" rx="14" fill="#f3e8ff"/>
+<g transform="translate(420 154)" fill="none" stroke="#6b21a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-8" r="28"/><path d="M13 13 L40 40"/></g>
+<text x="420" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Your rule</text>
+<text x="420" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">looks for the site</text>
+<circle cx="330" cy="116" r="18" fill="#6b21a8"/>
+<text x="330" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<g fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M267 187 L293 187 M283 177 L293 187 L283 197"/></g>
+<rect x="580" y="84" width="240" height="206" rx="14" fill="#ffedd5"/>
+<g transform="translate(700 154)" fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-40 -32 H40 V40 H-40 Z M-40 -10 H40 M-20 -44 V-24 M20 -44 V-24 M-20 8 H-19 M0 8 H1 M20 8 H21 M-20 24 H-19 M0 24 H1"/></g>
+<text x="700" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Counter</text>
+<text x="700" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="middle">adds up time</text>
+<circle cx="610" cy="116" r="18" fill="#7c2d12"/>
+<text x="610" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<g fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M547 187 L573 187 M563 177 L573 187 L563 197"/></g>
+</svg>
